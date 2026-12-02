@@ -10,12 +10,15 @@ public class AuthedIdentity {
     public string? Name { get; init; }
     /// <summary>メールアドレス</summary>
     public string? EmailAddress { get; init; }
+    /// <summary>プロフィール写真</summary>
+    public string? ImageUrl { get; init; }
     /// <summary>コンストラクタ</summary>
     /// <param name="user">ユーザ</param>
     public AuthedIdentity (ClaimsPrincipal user) {
         User = user;
-        Name = user.Identity?.Name;
-        if (user.Identity is ClaimsIdentity claimsIdentity) {
+        Name = user.Identity?.Name ?? user.FindFirst ("urn:google:name")?.Value;
+        EmailAddress = user.FindFirst ("urn:google:email")?.Value;
+        if (EmailAddress is null && user.Identity is ClaimsIdentity claimsIdentity) {
             foreach (var claim in claimsIdentity.Claims) {
                 if (claim.Type.EndsWith ("emailaddress")) {
                     EmailAddress = claim.Value;
@@ -23,6 +26,7 @@ public class AuthedIdentity {
                 }
             }
         }
+        ImageUrl = user.FindFirst ("urn:google:picture")?.Value;
     }
     /// <summary>識別子</summary>
     public string? Identifier => EmailAddress ?? Name;

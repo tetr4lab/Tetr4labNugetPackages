@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,6 +31,9 @@ public static partial class IServiceCollectionHelper {
             .AddGoogle (options => {
                 options.ClientId = crlientId;
                 options.ClientSecret = clientSecret;
+                options.ClaimActions.MapJsonKey ("urn:google:name", "name");
+                options.ClaimActions.MapJsonKey ("urn:google:email", "email");
+                options.ClaimActions.MapJsonKey ("urn:google:picture", "picture");
             });
     }
 

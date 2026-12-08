@@ -37,7 +37,12 @@ public partial class SessionCounter : ComponentBase, IDisposable {
     public static int Count => _instances.Count;
 
     /// <summary>セッション</summary>
-    public static ImmutableList<string> Sessions => _instances.ConvertAll (x => x.SessionIdentifier).Distinct ().Where (x => !string.IsNullOrWhiteSpace (x)).Cast<string> ().ToImmutableList ();
+    public static ImmutableList<string> Sessions => _instances
+        .Select (x => x.SessionIdentifier)
+        .Where (x => !string.IsNullOrWhiteSpace (x))
+        .GroupBy (x => x)
+        .Select (g => $"{g.Key} ×{g.Count ()}")
+        .ToImmutableList ();
 
     /// <summary>インスタンス一覧</summary>
     protected static List<SessionCounter> _instances { get; set; } = new List<SessionCounter> ();

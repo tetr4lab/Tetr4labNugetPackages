@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
+    <Copyright>Copyright© tetr4lab.</Copyright>
+    <PackageProjectUrl>https://github.com/tetr4lab/Tetr4labNugetPackages</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <Title>tetr4lab auth razor</Title>
+    <Authors>$(AssemblyName).</Authors>
+    <Company>$(Authors).</Company>
+    <Description>a private library for blazor</Description>
+    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+    <PackageId>$(AssemblyName)</PackageId>
+    <Version>10.0.0</Version>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
+  </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MudBlazor" Version="9.15.0" />
+    </ItemGroup>
+
+    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+        <!--Exec Command="del &quot;$(SolutionDir)Packages\Tetr4labRazor.*.nupkg&quot;" /-->
+        <Exec Command="dotnet pack --no-build --output &quot;$(SolutionDir)Packages&quot;" />
+    </Target>
+
+    <ItemGroup>
+        <None Include="..\LICENSE">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+        <None Include="..\README.md">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Tetr4labAuth\Tetr4labAuth.csproj" />
+        <ProjectReference Include="..\Tetr4labRazor\Tetr4labRazor.csproj" />
+    </ItemGroup>
+
+</Project>

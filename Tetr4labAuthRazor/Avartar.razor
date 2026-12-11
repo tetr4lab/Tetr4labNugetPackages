@@ -1,0 +1,73 @@
+﻿@using MudBlazor
+@using Tetr4lab.Auth
+@using Tetr4lab.Razor
+
+@namespace Tetr4lab.Auth.Razor
+
+@* ユーザのアバター *@
+@if (!string.IsNullOrEmpty(Identity?.ImageUrl)) {
+    <MudTooltip Disabled="string.IsNullOrEmpty(Identity.Name) || string.IsNullOrEmpty(Identity.EmailAddress)" Placement="Placement.Left" Arrow Duration="1000" RootStyle="height:24px;">
+        <TooltipContent>
+            <div class="align-start">
+                <div>
+                    Google アカウント<br />
+                    @(Identity.Name)<br />
+                    @(Identity.EmailAddress)
+                </div>
+                @if (ShowCount && !string.IsNullOrEmpty (Identity.EmailAddress)) {
+                    <MudDivider class="my-1" />
+                    <div>
+                        同時接続数
+                        @if (ShowOthers) {
+                            @(SessionCounter.Count)<br />
+                            @((MarkupString) string.Join("<br/>", SessionCounter.Sessions))
+                        } else {
+                            var counter = SessionCounter.Sessions.Find (x => x.StartsWith (Identity.EmailAddress))?.Split (' ');
+                            if (counter?.Length > 1 && counter [1].Length > 1) {
+                                @(counter [1][1..])
+                            }
+                        }
+                    </div>
+                }
+            </div>
+        </TooltipContent>
+        <ChildContent>
+            <MudLink OnClick="() => isVisible = !isVisible">
+                <MudAvatar Size="Size.Small">
+                    <MudImage src="@Identity.ImageUrl" Width="24" Height="24" ObjectFit="ObjectFit.Cover" />
+                </MudAvatar>
+            </MudLink>
+            <MudPopover Open="isVisible" Fixed Paper DropShadow Class="px-3 py-2">
+                <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small" Class="absolute pa-0" Style="min-width:0px; top: 1px; right: 1px;" OnClick="() => isVisible = false" />
+                <MudStack Spacing="1" AlignItems="AlignItems.Start">
+                    <MudTooltip Text="@(Identity.EmailAddress)" Placement="Placement.Left" Arrow Duration="1000">
+                        <MudStack Row Spacing="1" AlignItems="AlignItems.Center">
+                            <MudAvatar Size="Size.Small">
+                                <MudImage src="@Identity.ImageUrl" Width="24" Height="24" ObjectFit="ObjectFit.Cover" />
+                            </MudAvatar>
+                            <MudText Class="text-nowrap" Typo="Typo.h6">@(Identity.Name)</MudText>
+                        </MudStack>
+                    </MudTooltip>
+                    <MudTooltip Text="Googleアカウントを管理します。" Placement="Placement.Left" Arrow Duration="1000">
+                        <MudText Class="px-6 text-nowrap"><MudLink StartIcon="@Icons.Custom.Brands.Google" IconClass="mt-n1 mx-0" OnClick="() => isVisible = false" Href="https://myaccount.google.com" Target="_blank" Color="Color.Inherit" Underline="Underline.Hover">アカウントを管理</MudLink></MudText>
+                    </MudTooltip>
+                    <MudTooltip Text="「Google でログイン」を停止できます。" Placement="Placement.Left" Arrow Duration="1000">
+                        <MudText Class="px-6 text-nowrap"><MudLink StartIcon="@Icons.Custom.Brands.Google" IconClass="mt-n1 mx-0" OnClick="() => isVisible = false" Href="https://myaccount.google.com/linkedapps" Target="_blank" Color="Color.Inherit" Underline="Underline.Hover">データ共有の管理</MudLink></MudText>
+                    </MudTooltip>
+                </MudStack>
+            </MudPopover>
+        </ChildContent>
+    </MudTooltip>
+    <MudOverlay @bind-Visible="isVisible" AutoClose LightBackground />
+}
+
+@code {
+    /// <summary>認証情報</summary>
+    [Parameter, EditorRequired] public AuthedIdentity? Identity { get; set; }
+    /// <summary>セッション数の表示有無</summary>
+    [Parameter] public bool ShowCount { get; set; }
+    /// <summary>他者情報の表示有無</summary>
+    [Parameter] public bool ShowOthers { get; set; }
+    /// <summary>ポップオーバーの表示状態</summary>
+    private bool isVisible;
+}

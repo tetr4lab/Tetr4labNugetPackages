@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.11.35327.3
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tetr4lab", "Tetr4lab\Tetr4lab.csproj", "{8C3939EF-462D-4EDD-8A87-598E04609E05}"
 EndProject
@@ -24,6 +24,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tetr4labMySqlDatabase", "My
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tetr4labSqliteDatabase", "SqliteDatabase\Tetr4labSqliteDatabase.csproj", "{6C89E280-46B6-4926-AFDE-78D4A804A996}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tetr4labAuthRazor", "Tetr4labAuthRazor\Tetr4labAuthRazor.csproj", "{3C94144B-09E5-494E-AECB-D4EF01B51DC2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -63,6 +65,10 @@ Global
 		{6C89E280-46B6-4926-AFDE-78D4A804A996}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6C89E280-46B6-4926-AFDE-78D4A804A996}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6C89E280-46B6-4926-AFDE-78D4A804A996}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C94144B-09E5-494E-AECB-D4EF01B51DC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C94144B-09E5-494E-AECB-D4EF01B51DC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C94144B-09E5-494E-AECB-D4EF01B51DC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C94144B-09E5-494E-AECB-D4EF01B51DC2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -22,10 +22,7 @@
                             @(SessionCounter.Count)<br />
                             @((MarkupString) string.Join("<br/>", SessionCounter.Sessions))
                         } else {
-                            var counter = SessionCounter.Sessions.Find (x => x.StartsWith (Identity.EmailAddress))?.Split (' ');
-                            if (counter?.Length > 1 && counter [1].Length > 1) {
-                                @(counter [1][1..])
-                            }
+                            @(SessionCounter.SessionCount (Identity.EmailAddress))
                         }
                     </div>
                 }

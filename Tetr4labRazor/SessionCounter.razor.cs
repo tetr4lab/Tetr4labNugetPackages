@@ -37,12 +37,19 @@ public partial class SessionCounter : ComponentBase, IDisposable {
     public static int Count => _instances.Count;
 
     /// <summary>セッション</summary>
+    /// <remarks>GroupByを使わず、<seealso cref="SessionCount(string)"/>を参照することも可能だが、あえて独立させておく</remarks>
     public static ImmutableList<string> Sessions => _instances
         .Select (x => x.SessionIdentifier)
         .Where (x => !string.IsNullOrWhiteSpace (x))
         .GroupBy (x => x)
         .Select (g => $"{g.Key} ×{g.Count ()}")
         .ToImmutableList ();
+
+    /// <summary>個別のセッション数</summary>
+    /// <remarks><seealso cref="Sessions"/>から抽出することも可能だが、あえて独立させておく</remarks>
+    /// <param name="identifier">ID</param>
+    /// <returns>セッション数</returns>
+    public static int SessionCount (string identifier) => _instances.Count (x => x.SessionIdentifier == identifier);
 
     /// <summary>インスタンス一覧</summary>
     protected static List<SessionCounter> _instances { get; set; } = new List<SessionCounter> ();

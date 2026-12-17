@@ -6,7 +6,7 @@
 
 @* ユーザのアバター *@
 @if (!string.IsNullOrEmpty(Identity?.ImageUrl)) {
-    <MudTooltip Disabled="string.IsNullOrEmpty(Identity.Name) || string.IsNullOrEmpty(Identity.EmailAddress)" Placement="Placement.Left" Arrow Duration="1000" RootStyle="height:24px;">
+    <MudTooltip Disabled="string.IsNullOrEmpty(Identity.Name) || string.IsNullOrEmpty(Identity.EmailAddress)" Placement="Placement.Left" Arrow Duration="1000" RootClass="@RootClass" RootStyle="@RootStyle">
         <TooltipContent>
             <div class="align-start">
                 <div>
@@ -34,8 +34,8 @@
         </TooltipContent>
         <ChildContent>
             <MudLink OnClick="() => isVisible = !isVisible">
-                <MudAvatar Size="Size.Small">
-                    <MudImage src="@Identity.ImageUrl" Width="24" Height="24" ObjectFit="ObjectFit.Cover" />
+                <MudAvatar Size="Size" Class="@Class" Style="@Style">
+                    <MudImage src="@Identity.ImageUrl" ObjectFit="ObjectFit.Cover" />
                 </MudAvatar>
             </MudLink>
             <MudPopover Open="isVisible" Fixed Paper DropShadow Class="px-3 py-2">
@@ -43,8 +43,8 @@
                 <MudStack Spacing="1" AlignItems="AlignItems.Start">
                     <MudTooltip Text="@(Identity.EmailAddress)" Placement="Placement.Left" Arrow Duration="1000">
                         <MudStack Row Spacing="1" AlignItems="AlignItems.Center">
-                            <MudAvatar Size="Size.Small">
-                                <MudImage src="@Identity.ImageUrl" Width="24" Height="24" ObjectFit="ObjectFit.Cover" />
+                            <MudAvatar Size="Size" Class="@Class" Style="@Style">
+                                <MudImage src="@Identity.ImageUrl" ObjectFit="ObjectFit.Cover" />
                             </MudAvatar>
                             <MudText Class="text-nowrap" Typo="Typo.h6">@(Identity.Name)</MudText>
                         </MudStack>
@@ -73,6 +73,16 @@
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>追加要素を無効にする</summary>
     [Parameter] public bool ChildDisabled { get; set; }
+    /// <summary>サイズ</summary>
+    [Parameter] public Size Size { get; set; } = Size.Medium;
+    /// <summary>大外のTooltipのルートクラス</summary>
+    [Parameter] public string? RootClass { get; set; }
+    /// <summary>大外のTooltipのルートスタイル</summary>
+    [Parameter] public string? RootStyle { get; set; }
+    /// <summary>クラス</summary>
+    [Parameter] public string? Class { get; set; }
+    /// <summary>スタイル</summary>
+    [Parameter] public string? Style { get; set; }
     /// <summary>ポップオーバーの表示状態</summary>
     private bool isVisible;
 }
